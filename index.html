@@ -425,7 +425,6 @@
                     <section class="lab-feature lab-nez" id="lab-nez" aria-labelledby="nez-title" hidden>
                         <h3 class="visually-hidden" id="nez-title">Les Nez, dix portraits de parfumeurs</h3>
                         <div class="nez-orbit">
-                            <canvas class="nez-thread" aria-hidden="true"></canvas>
                             <div class="nez-spiral">
                                 <button type="button" class="nez-card" aria-label="Couverture des Nez" aria-haspopup="dialog">
                                     <img src="assets/nez/00-mon-labo.webp" width="1254" height="1254" alt="Les Nez, dix portraits de parfumeurs" loading="lazy">
@@ -469,9 +468,10 @@
                                     <path class="nez-play" d="M6 3l14 9-14 9z"/>
                                 </svg>
                             </button>
-                            <p>Sélectionnez une fiche pour l’agrandir.</p>
+                            <p>Survolez pour ralentir · défilez pour régler le sens · glissez pour tourner · cliquez pour agrandir.</p>
                             <a class="lab-contact" href="#contact">Parlons-en <span aria-hidden="true">↗</span></a>
                         </div>
+                        <p class="nez-status visually-hidden" aria-live="polite"></p>
                         <dialog class="nez-viewer" aria-label="Les Nez, fiche agrandie">
                             <button type="button" class="nez-close" aria-label="Fermer la fiche" autofocus>×</button>
                             <button type="button" class="nez-prev" aria-label="Fiche précédente"></button>

@@ -431,11 +431,12 @@ details[open] summary::after { transform: translateY(-50%) rotate(90deg); }
 .lab-memoire .button { align-self: flex-start; margin-top: 2.2cqw; gap: 14px; }
 
 .lab-nez {
-    grid-template-columns: 53% 40%;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0;
-    margin-top: 1.5cqw;
+    display: block;
+    margin-top: 2.2cqw;
+    padding: 2.2cqw;
+    border-radius: 10px;
+    background: var(--light-color);
+    color: var(--dark-color);
 }
 .lab-nez button {
     padding: 0;
@@ -446,83 +447,96 @@ details[open] summary::after { transform: translateY(-50%) rotate(90deg); }
 }
 .nez-orbit {
     position: relative;
+    width: min(100%, 900px);
+    margin-inline: auto;
     aspect-ratio: 1;
-    overflow: clip;
-    overflow-clip-margin: 12px;
+    container-type: inline-size;
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+    isolation: isolate;
 }
-.nez-spiral, .nez-thread { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nez-thread { color: var(--secondary-color); pointer-events: none; }
-.nez-spiral, .nez-card {
-    animation: nez-orbit 100s linear infinite;
+.nez-spiral { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nez-orbit.has-3d .nez-spiral { visibility: hidden; animation: none; }
+.nez-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+}
+.nez-canvas:active { cursor: grabbing; }
+.nez-canvas:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.nez-spiral {
+    transform-style: preserve-3d;
+    animation: nez-orbit 90s linear infinite;
     animation-play-state: var(--nez-motion, running);
 }
-/* Counter-rotate each portrait so its text stays horizontal. */
 .nez-card {
     position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
     translate: -50% -50%;
-    animation-direction: reverse;
     aspect-ratio: 1;
+    transform: translateZ(var(--depth)) rotateY(var(--yaw)) rotateZ(var(--tilt));
+    rotate: y 0deg;
+    animation: nez-counterorbit 90s linear infinite;
+    animation-play-state: var(--nez-motion, running);
 }
-@keyframes nez-orbit { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes nez-orbit { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes nez-counterorbit { from { rotate: y 0deg; } to { rotate: y -360deg; } }
 .lab-nez.is-paused, .lab-nez:has(.nez-viewer[open], .nez-card:focus-visible) { --nez-motion: paused; }
 @media (hover: hover) {
     .nez-spiral:has(.nez-card:hover) { --nez-motion: paused; }
 }
 .nez-card img {
     width: 100%;
-    border: 2px solid var(--light-color);
-    box-shadow: 0 4px 12px rgb(61 30 12 / 18%);
-    transition: scale .2s ease, box-shadow .2s ease;
+    box-shadow: 0 7px 18px rgb(48 29 16 / 12%);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-.nez-card[aria-pressed="true"] img { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-.nez-card:is(:hover, :focus-visible) { z-index: 1; }
-.nez-card:is(:hover, :focus-visible) img { scale: 1.15; box-shadow: 0 7px 16px rgb(61 30 12 / 25%); }
+.nez-card[aria-pressed="true"] img { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.nez-card:is(:hover, :focus-visible) { z-index: 2; }
+.nez-card:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.nez-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding-top: 8px;
+}
+.nez-footer p { flex: 1; font-size: 14px; font-style: italic; text-align: center; }
+.lab-nez .lab-contact { color: var(--accent-color); }
+.lab-nez.nez-fallback .nez-status {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 10px;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    color: var(--accent-color);
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+}
 .lab-nez .nez-motion {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
     display: grid;
     place-items: center;
-    width: 7.5%;
+    flex: 0 0 40px;
+    width: 40px;
     aspect-ratio: 1;
     border: 1px solid var(--secondary-color);
     border-radius: 50%;
     background: var(--light-color);
+    color: var(--secondary-color);
 }
 .nez-motion svg { width: 44%; }
 .nez-play, .is-paused .nez-pause { display: none; }
 .is-paused .nez-play { display: block; }
-.lab-nez .nez-enlarge {
-    display: block;
-    position: relative;
-    width: 100%;
-    box-shadow: 0 8px 24px rgb(48 29 16 / 16%);
-    cursor: zoom-in;
-}
-.nez-enlarge img { width: 100%; }
-.nez-enlarge svg {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 32px;
-    padding: 7px;
-    border-radius: 50%;
-    background: var(--light-color);
-}
-.nez-pager {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 1.6cqw;
-    color: var(--accent-color);
-    font-size: 13px;
-    font-weight: 550;
-    letter-spacing: .05em;
-}
-.nez-pager span { min-width: 16em; text-align: center; }
 .lab-nez :is(.nez-prev, .nez-next, .nez-close) {
     display: grid;
     place-items: center;
@@ -540,13 +554,11 @@ details[open] summary::after { transform: translateY(-50%) rotate(90deg); }
     transform: translateX(-2px) rotate(45deg);
 }
 .nez-prev::before { transform: translateX(2px) rotate(225deg); }
-.lab-nez :is(.nez-prev, .nez-next, .nez-close, .nez-motion):hover, .nez-enlarge:hover svg {
+.lab-nez :is(.nez-prev, .nez-next, .nez-close, .nez-motion):hover {
     background: var(--accent-color);
     color: var(--light-color);
     border-color: var(--accent-color);
 }
-.lab-nez .lab-action { grid-column: 1 / -1; justify-content: space-between; padding-top: 1.2cqw; }
-.lab-nez .lab-action p { font-size: 14px; font-style: italic; }
 html:has(.nez-viewer[open]) { overflow: hidden; }
 .nez-viewer {
     padding: 0;
@@ -557,14 +569,17 @@ html:has(.nez-viewer[open]) { overflow: hidden; }
 }
 .nez-viewer::backdrop { background: rgb(20 11 12 / 86%); }
 .nez-viewer[open] { display: flex; align-items: center; gap: 18px; }
-.nez-viewer img { width: min(90dvh, 100vw - 150px, 1254px); }
+.nez-viewer img { width: min(90dvh, calc(100vw - 150px), 1254px); }
 .nez-viewer button { background: var(--light-color); }
 .nez-viewer .nez-close { position: absolute; top: 0; right: 0; font-size: 26px; line-height: 1; }
 .nez-viewer button:focus-visible { outline: 2px solid var(--light-color); outline-offset: -5px; }
 @media (max-width: 640px) {
     .nez-viewer[open] { justify-content: center; flex-wrap: wrap; }
-    .nez-viewer img { order: -1; width: min(95vw, 100dvh - 90px); }
+    .nez-viewer img { order: -1; width: min(95vw, calc(100dvh - 90px)); }
     .nez-viewer .nez-close { position: static; order: 1; }
+    .nez-footer { gap: 8px; }
+    .nez-footer p { font-size: 12px; }
+    .lab-nez { padding: 18px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .nez-card img { transition: none; }
